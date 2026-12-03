@@ -1,23 +1,86 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Iniciar sesión</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-    <div>
-        <h1>Iniciar sesion</h1>
-        <form action="">
-            <label>Correo</label>
-            <input type="email" name="correo" required>
-            <label>Contraseña</label>
-            <input type="password" name="contrasena" required>
-            <br><br>
-            <button type="submit">Iniciar sesión</button>
-            
-        </form>
+
+<body class="min-h-screen bg-base-200 flex items-center justify-center p-4">
+
+    <!-- Contenedor principal -->
+    <div class="card bg-base-100 w-full max-w-md shadow-2xl">
+
+        <div class="card-body p-8">
+
+            <!-- Encabezado -->
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold">Iniciar sesión</h1>
+                <p class="text-base-content/60 mt-2">
+                    Ingresa tus datos para acceder al sistema.
+                </p>
+            </div>
+
+            <!-- Formulario -->
+            <form action="/login" method="POST">
+
+                <!-- Correo -->
+                <div class="form-control mb-4">
+                    <label class="label">
+                        <span class="label-text font-semibold">Correo electrónico</span>
+                    </label>
+
+                    <input
+                        class="input input-bordered w-full"
+                        type="email"
+                        name="correo"
+                        placeholder="Correo electrónico"
+                        required
+                    >
+                </div>
+
+                <!-- Contraseña -->
+                <div class="form-control mb-2">
+                    <label class="label">
+                        <span class="label-text font-semibold">Contraseña</span>
+                    </label>
+
+                    <input
+                        class="input input-bordered w-full"
+                        type="password"
+                        name="password"
+                        placeholder="Contraseña"
+                        required
+                    >
+                </div>
+
+                <!-- Botón -->
+                <button class="btn btn-primary w-full mt-6" type="submit">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <!-- Registro -->
+            <div class="divider">O</div>
+
+            <div class="text-center">
+                <p class="text-sm text-base-content/70">
+                    ¿No tienes una cuenta?
+                </p>
+
+                <a class="link link-primary font-semibold"
+                   href="{{ url_for('registro') }}">
+                    Regístrate aquí
+                </a>
+            </div>
+
+        </div>
     </div>
-    <a href="{{ url_for('registro')}}">Registrate</a>
+
 </body>
 </html>

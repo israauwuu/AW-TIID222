@@ -1,0 +1,77 @@
+
+{% extends 'navbar_footer.html' %}
+
+{% block title %}
+Editar producto
+{% endblock %}
+
+{% block content %}
+
+<div class="p-10">
+
+    <div class="card bg-base-100 shadow-xl p-6 max-w-xl mx-auto">
+
+        <h1 class="text-2xl font-bold mb-6">
+            Editar producto
+        </h1>
+
+        <form action="{{ url_for('actualizar_producto', id=producto.0) }}"
+              method="POST">
+
+            <div class="mb-4">
+                <label class="label">Nombre</label>
+                <input type="text"
+                       name="Nombre"
+                       value="{{ producto.1 }}"
+                       class="input input-bordered w-full"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label class="label">Descripción</label>
+                <textarea name="Descripcion"
+                          class="textarea textarea-bordered w-full"
+                          required>{{ producto.2 }}</textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="label">Precio</label>
+                <input type="number"
+                       name="Precio"
+                       step="0.01"
+                       min="0"
+                       value="{{ producto.3 }}"
+                       class="input input-bordered w-full"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label class="label">Stock</label>
+                <input type="number"
+                       name="Stock"
+                       min="0"
+                       value="{{ producto.4 }}"
+                       class="input input-bordered w-full"
+                       required>
+            </div>
+
+            <div class="flex gap-3">
+
+                <button type="submit" class="btn btn-primary">
+                    Actualizar
+                </button>
+
+                <a href="{{ url_for('usuario') }}"
+                   class="btn btn-ghost">
+                    Regresar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
