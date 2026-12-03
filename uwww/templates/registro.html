@@ -1,38 +1,145 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-    <div>
-        <h1></h1>
-        <form action="/registro" method="POST">
-            <label>Nombre: </label>
-            <input type="text" name="nombre" required >
-            <br>
-            <label>Apellido Paterno: </label>
-            <input type="text" name="apellido_p" required >
-            <br>
-            <label>Apellido Materno: </label>
-            <input type="text" name="apellido_m" required >
-            <br>
-            <label>Correo: </label>
-            <input type="text" name="correo" required >
-            <br>
-            <label>Contraseña: </label>
-            <input type="text" name="password" required >
-            <br>
-            <label for="id_rol">Rol: </label>
-            <select name="id_rol" id="id_rol">
-                <option value="1">Administrador</option>
-                <option value="2">Usuario</option>
-            </select>
-            <br>
-            <button type="submit">Registrarse</button>
-        </form>
-        <p><a href="{{ url_for('home') }}">Regresar al login</a></p>
+
+<body class="min-h-screen bg-base-200 flex items-center justify-center p-4">
+
+    <!-- Contenedor principal -->
+    <div class="card bg-base-100 w-full max-w-2xl shadow-2xl">
+
+        <div class="card-body p-8">
+
+            <!-- Encabezado -->
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold">Registrar usuario</h1>
+                <p class="text-base-content/60 mt-2">
+                    Completa los siguientes campos para crear una cuenta.
+                </p>
+            </div>
+
+            <!-- Formulario -->
+            <form action="/registro" method="POST">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <!-- Nombre -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">Nombre(s)</span>
+                        </label>
+                        <input
+                            type="text"
+                            name="nombre"
+                            placeholder="Nombre"
+                            class="input input-bordered w-full"
+                            required
+                        >
+                    </div>
+
+                    <!-- Apellido paterno -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">Apellido paterno</span>
+                        </label>
+                        <input
+                            type="text"
+                            name="apellido_p"
+                            placeholder="Apellido paterno"
+                            class="input input-bordered w-full"
+                            required
+                        >
+                    </div>
+
+                    <!-- Apellido materno -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">Apellido materno</span>
+                        </label>
+                        <input
+                            type="text"
+                            name="apellido_m"
+                            placeholder="Apellido materno"
+                            class="input input-bordered w-full"
+                            required
+                        >
+                    </div>
+
+                    <!-- Correo -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">Correo electrónico</span>
+                        </label>
+                        <input
+                            type="email"
+                            name="correo"
+                            placeholder="Correo electrónico"
+                            class="input input-bordered w-full"
+                            required
+                        >
+                    </div>
+
+                    <!-- Contraseña -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">Contraseña</span>
+                        </label>
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Contraseña"
+                            class="input input-bordered w-full"
+                            required
+                        >
+                    </div>
+
+                    <!-- Tipo de usuario -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">Tipo de usuario</span>
+                        </label>
+                        <select
+                            name="id_rol"
+                            id="id_rol"
+                            class="select select-bordered w-full"
+                            required
+                        >
+                            <option value="2">Usuario</option>
+                            <option value="1">Administrador</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Botón de registro -->
+                <button type="submit" class="btn btn-primary w-full mt-8">
+                    Registrarme
+                </button>
+
+            </form>
+
+            <!-- Volver al login -->
+            <div class="divider">O</div>
+
+            <div class="text-center">
+                <p class="text-sm text-base-content/70">
+                    ¿Ya tienes una cuenta?
+                </p>
+
+                <a href="{{ url_for('login') }}" class="link link-primary font-semibold">
+                    Volver al inicio de sesión
+                </a>
+            </div>
+
+        </div>
     </div>
+
 </body>
 </html>

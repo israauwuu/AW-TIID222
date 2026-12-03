@@ -1,11 +1,162 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuario</title>
-</head>
-<body>
-    este es el dashboard de usuarios
-</body>
-</html>
+
+{% extends 'navbar_footer.html' %}
+
+{% block title %}
+Panel de usuario
+{% endblock %}
+
+{% block content %}
+
+<div class="p-10">
+
+    <h1 class="text-3xl font-bold mb-4">
+        Bienvenido, {{ nombre }}!
+    </h1>
+
+    <p class="mb-8">
+        Este es el contenido del usuario.
+    </p>
+
+    <!-- MENSAJES -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success mb-4">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- FORMULARIO PARA AGREGAR PRODUCTOS -->
+    <div class="card bg-base-100 shadow-xl p-6 mb-10">
+
+        <h2 class="text-xl font-bold mb-5">
+            Agregar producto
+        </h2>
+
+        <form action="{{ url_for('guardar_producto') }}" method="POST">
+
+            <div class="mb-4">
+                <label class="label">Nombre del producto</label>
+                <input type="text"
+                       name="Nombre"
+                       placeholder="Nombre del producto"
+                       class="input input-bordered w-full"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label class="label">Descripción</label>
+                <textarea name="Descripcion"
+                          placeholder="Descripción del producto"
+                          class="textarea textarea-bordered w-full"
+                          required></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="label">Precio</label>
+                <input type="number"
+                       name="Precio"
+                       step="0.01"
+                       min="0"
+                       placeholder="Precio"
+                       class="input input-bordered w-full"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label class="label">Stock"
+                       </label>
+                <input type="number"
+                       name="Stock"
+                       min="0"
+                       placeholder="Stock disponible"
+                       class="input input-bordered w-full"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Guardar producto
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- TABLA DE PRODUCTOS -->
+    <div class="card bg-base-100 shadow-xl p-6">
+
+        <h2 class="text-xl font-bold mb-5">
+            Productos registrados
+        </h2>
+
+        <div class="overflow-x-auto">
+
+            <table class="table table-zebra">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for producto in productos %}
+
+                    <tr>
+                        <td>{{ producto.0 }}</td>
+                        <td>{{ producto.1 }}</td>
+                        <td>{{ producto.2 }}</td>
+                        <td>${{ producto.3 }}</td>
+                        <td>{{ producto.4 }}</td>
+
+                        <td>
+                            <a href="{{ url_for('editar_producto', id=producto.0) }}"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <form action="{{ url_for('eliminar_producto', id=producto.0) }}"
+                                  method="POST"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('¿Estás seguro de eliminar este producto?')">
+
+                                <button type="submit"
+                                        class="btn btn-error btn-sm">
+                                    Eliminar
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No hay productos registrados.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
